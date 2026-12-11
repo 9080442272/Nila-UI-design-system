@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where(.light, .light *, [data-theme="light"], [data-theme="light"] *));
+
+/**
+ * Map Design Tokens into Tailwind CSS v4 Theme
+ * Using `@theme inline` resolves utilities dynamically via CSS variables.
+ */
+@theme inline {
+  /* --------------------------------------------------------------------------
+     Colors — Primary Indigo / Violet (50–950)
+     -------------------------------------------------------------------------- */
+  --color-primary-50: var(--ds-primary-50);
+  --color-primary-100: var(--ds-primary-100);
+  --color-primary-200: var(--ds-primary-200);
+  --color-primary-300: var(--ds-primary-300);
+  --color-primary-400: var(--ds-primary-400);
+  --color-primary-500: var(--ds-primary-500);
+  --color-primary-600: var(--ds-primary-600);
+  --color-primary-700: var(--ds-primary-700);
+  --color-primary-800: var(--ds-primary-800);
+  --color-primary-900: var(--ds-primary-900);
+  --color-primary-950: var(--ds-primary-950);
+
+  /* --------------------------------------------------------------------------
+     Colors — Neutral Obsidian Gray Scale
+     -------------------------------------------------------------------------- */
+  --color-neutral-0: var(--ds-neutral-0);
+  --color-neutral-50: var(--ds-neutral-50);
+  --color-neutral-100: var(--ds-neutral-100);
+  --color-neutral-200: var(--ds-neutral-200);
+  --color-neutral-300: var(--ds-neutral-300);
+  --color-neutral-400: var(--ds-neutral-400);
+  --color-neutral-500: var(--ds-neutral-500);
+  --color-neutral-600: var(--ds-neutral-600);
+  --color-neutral-700: var(--ds-neutral-700);
+  --color-neutral-800: var(--ds-neutral-800);
+  --color-neutral-900: var(--ds-neutral-900);
+  --color-neutral-950: var(--ds-neutral-950);
+
+  /* --------------------------------------------------------------------------
+     Colors — Semantic Scales & Aliases
+     -------------------------------------------------------------------------- */
+  --color-success-50: var(--ds-success-50);
+  --color-success-100: var(--ds-success-100);
+  --color-success-200: var(--ds-success-200);
+  --color-success-300: var(--ds-success-300);
+  --color-success-400: var(--ds-success-400);
+  --color-success-500: var(--ds-success-500);
+  --color-success-600: var(--ds-success-600);
+  --color-success-700: var(--ds-success-700);
+  --color-success-800: var(--ds-success-800);
+  --color-success-900: var(--ds-success-900);
+  --color-success: var(--ds-success);
+  --color-success-hover: var(--ds-success-hover);
+  --color-success-subtle: var(--ds-success-subtle);
+  --color-success-border: var(--ds-success-border);
+  --color-success-text: var(--ds-success-text);
+  --color-success-foreground: var(--ds-success-foreground);
+
+  --color-warning-50: var(--ds-warning-50);
+  --color-warning-100: var(--ds-warning-100);
+  --color-warning-200: var(--ds-warning-200);
+  --color-warning-300: var(--ds-warning-300);
+  --color-warning-400: var(--ds-warning-400);
+  --color-warning-500: var(--ds-warning-500);
+  --color-warning-600: var(--ds-warning-600);
+  --color-warning-700: var(--ds-warning-700);
+  --color-warning-800: var(--ds-warning-800);
+  --color-warning-900: var(--ds-warning-900);
+  --color-warning: var(--ds-warning);
+  --color-warning-hover: var(--ds-warning-hover);
+  --color-warning-subtle: var(--ds-warning-subtle);
+  --color-warning-border: var(--ds-warning-border);
+  --color-warning-text: var(--ds-warning-text);
+  --color-warning-foreground: var(--ds-warning-foreground);
+
+  --color-error-50: var(--ds-error-50);
+  --color-error-100: var(--ds-error-100);
+  --color-error-200: var(--ds-error-200);
+  --color-error-300: var(--ds-error-300);
+  --color-error-400: var(--ds-error-400);
+  --color-error-500: var(--ds-error-500);
+  --color-error-600: var(--ds-error-600);
+  --color-error-700: var(--ds-error-700);
+  --color-error-800: var(--ds-error-800);
+  --color-error-900: var(--ds-error-900);
+  --color-error: var(--ds-error);
+  --color-error-hover: var(--ds-error-hover);
+  --color-error-subtle: var(--ds-error-subtle);
+  --color-error-border: var(--ds-error-border);
+  --color-error-text: var(--ds-error-text);
+  --color-error-foreground: var(--ds-error-foreground);
+
+  --color-info-50: var(--ds-info-50);
+  --color-info-100: var(--ds-info-100);
+  --color-info-200: var(--ds-info-200);
+  --color-info-300: var(--ds-info-300);
+  --color-info-400: var(--ds-info-400);
+  --color-info-500: var(--ds-info-500);
+  --color-info-600: var(--ds-info-600);
+  --color-info-700: var(--ds-info-700);
+  --color-info-800: var(--ds-info-800);
+  --color-info-900: var(--ds-info-900);
+  --color-info: var(--ds-info);
+  --color-info-hover: var(--ds-info-hover);
+  --color-info-subtle: var(--ds-info-subtle);
+  --color-info-border: var(--ds-info-border);
+  --color-info-text: var(--ds-info-text);
+  --color-info-foreground: var(--ds-info-foreground);
+
+  /* --------------------------------------------------------------------------
+     Colors — Semantic Surface, Text, Border & Brand Tokens
+     -------------------------------------------------------------------------- */
+  --color-bg-canvas: var(--ds-bg-canvas);
+  --color-bg-subtle: var(--ds-bg-subtle);
+  --color-bg-surface: var(--ds-bg-surface);
+  --color-bg-surface-elevated: var(--ds-bg-surface-elevated);
+  --color-bg-muted: var(--ds-bg-muted);
+  --color-bg-inverse: var(--ds-bg-inverse);
+
+  --color-text-primary: var(--ds-text-primary);
+  --color-text-secondary: var(--ds-text-secondary);
+  --color-text-muted: var(--ds-text-muted);
+  --color-text-disabled: var(--ds-text-disabled);
+  --color-text-inverse: var(--ds-text-inverse);
+
+  --color-border-subtle: var(--ds-border-subtle);
+  --color-border-default: var(--ds-border-default);
+  --color-border-strong: var(--ds-border-strong);
+  --color-ring-focus: var(--ds-ring-focus);
+
+  --color-brand: var(--ds-brand);
+  --color-brand-hover: var(--ds-brand-hover);
+  --color-brand-active: var(--ds-brand-active);
+  --color-brand-subtle: var(--ds-brand-subtle);
+  --color-brand-subtle-hover: var(--ds-brand-subtle-hover);
+  --color-brand-text: var(--ds-brand-text);
+  --color-brand-foreground: var(--ds-brand-foreground);
+
+  /* --------------------------------------------------------------------------
+     Typography — Families & Scale
+     -------------------------------------------------------------------------- */
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+
+  --text-display: var(--ds-text-display-size);
+  --text-display--line-height: var(--ds-text-display-leading);
+  --text-display--letter-spacing: var(--ds-text-display-tracking);
+  --text-display--font-weight: var(--ds-text-display-weight);
+
+  --text-h1: var(--ds-text-h1-size);
+  --text-h1--line-height: var(--ds-text-h1-leading);
+  --text-h1--letter-spacing: var(--ds-text-h1-tracking);
+  --text-h1--font-weight: var(--ds-text-h1-weight);
+
+  --text-h2: var(--ds-text-h2-size);
+  --text-h2--line-height: var(--ds-text-h2-leading);
+  --text-h2--letter-spacing: var(--ds-text-h2-tracking);
+  --text-h2--font-weight: var(--ds-text-h2-weight);
+
+  --text-h3: var(--ds-text-h3-size);
+  --text-h3--line-height: var(--ds-text-h3-leading);
+  --text-h3--letter-spacing: var(--ds-text-h3-tracking);
+  --text-h3--font-weight: var(--ds-text-h3-weight);
+
+  --text-h4: var(--ds-text-h4-size);
+  --text-h4--line-height: var(--ds-text-h4-leading);
+  --text-h4--letter-spacing: var(--ds-text-h4-tracking);
+  --text-h4--font-weight: var(--ds-text-h4-weight);
+
+  --text-body: var(--ds-text-body-size);
+  --text-body--line-height: var(--ds-text-body-leading);
+  --text-body--letter-spacing: var(--ds-text-body-tracking);
+  --text-body--font-weight: var(--ds-text-body-weight);
+
+  --text-small: var(--ds-text-small-size);
+  --text-small--line-height: var(--ds-text-small-leading);
+  --text-small--letter-spacing: var(--ds-text-small-tracking);
+  --text-small--font-weight: var(--ds-text-small-weight);
+
+  --text-code: var(--ds-text-code-size);
+  --text-code--line-height: var(--ds-text-code-leading);
+  --text-code--letter-spacing: var(--ds-text-code-tracking);
+  --text-code--font-weight: var(--ds-text-code-weight);
+
+  /* --------------------------------------------------------------------------
+     Spacing, Radius & Surface Shadows
+     -------------------------------------------------------------------------- */
+  --spacing: var(--ds-space-unit);
+
+  --radius-none: var(--ds-radius-none);
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+  --radius-full: var(--ds-radius-full);
+
+  --shadow-highlight: var(--ds-highlight-top);
+  --shadow-highlight-subtle: var(--ds-highlight-subtle);
+  --shadow-xs: var(--ds-shadow-xs);
+  --shadow-sm: var(--ds-shadow-sm);
+  --shadow-md: var(--ds-shadow-md);
+  --shadow-lg: var(--ds-shadow-lg);
+  --shadow-xl: var(--ds-shadow-xl);
+  --shadow-focus: var(--ds-shadow-focus);
+
+  --ease-linear-ui: var(--ds-ease-out);
+  --ease-out-expo: var(--ease-out-expo);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-size: var(--ds-text-body-size);
+    line-height: var(--ds-text-body-leading);
+    letter-spacing: var(--ds-text-body-tracking);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+    font-size: var(--ds-text-code-size);
+    line-height: var(--ds-text-code-leading);
+  }
+}
+
+@utility font-code {
+  font-family: var(--font-mono);
+  font-size: var(--ds-text-code-size);
+  line-height: var(--ds-text-code-leading);
+  letter-spacing: var(--ds-text-code-tracking);
+  font-weight: var(--ds-text-code-weight);
+}
+
+@utility bg-glow-brand {
+  background-image: var(--ds-glow-brand);
+}
+
+@utility bg-glow-surface {
+  background-image: var(--ds-glow-surface);
+}
