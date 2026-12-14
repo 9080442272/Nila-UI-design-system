@@ -1,5 +1,6 @@
 export type DocCategory =
   | 'Signature Craft'
+  | 'Workspace Primitives'
   | 'Foundations'
   | 'Form Controls'
   | 'Feedback & Overlays'
@@ -10,6 +11,8 @@ export type DocItemId =
   | 'spotlight-card'
   | 'status-indicator'
   | 'inline-editable'
+  | 'data-table'
+  | 'kanban-board'
   | 'colors'
   | 'typography'
   | 'spacing'
@@ -21,12 +24,12 @@ export type DocItemId =
   | 'radio-group'
   | 'switch'
   | 'calendar'
+  | 'form'
   | 'badge'
   | 'alert'
   | 'toast'
   | 'modal'
   | 'tooltip'
-  | 'kbd'
   | 'command-menu'
   | 'card'
   | 'tabs'
@@ -75,6 +78,24 @@ export const DOC_ITEMS: DocNavItem[] = [
     description:
       'Borderless inline text that transforms into an auto-focused input on click and commits on Enter or blur.',
     keywords: ['inline', 'edit', 'title', 'rename', 'input'],
+  },
+
+  // Workspace Primitives
+  {
+    id: 'data-table',
+    title: 'DataTable',
+    category: 'Workspace Primitives',
+    description:
+      'Keyboard-accessible data grid with column sorting, live search filtering, Emerald Mint checkboxes, and floating bulk-action bar.',
+    keywords: ['table', 'grid', 'sort', 'filter', 'selection', 'bulk', 'csv'],
+  },
+  {
+    id: 'kanban-board',
+    title: 'KanbanBoard',
+    category: 'Workspace Primitives',
+    description:
+      'Zero-dependency drag-and-drop workflow board with emerald drop-zone glow, StatusIndicator priorities, and InlineEditableText titles.',
+    keywords: ['kanban', 'board', 'drag', 'drop', 'workflow', 'sprint', 'columns'],
   },
 
   // Foundations
@@ -168,6 +189,14 @@ export const DOC_ITEMS: DocNavItem[] = [
       'Obsidian 7-column calendar and glassmorphic DatePicker popover with single/range modes, quick presets, and keyboard navigation.',
     keywords: ['date', 'calendar', 'datepicker', 'range', 'presets', 'schedule'],
   },
+  {
+    id: 'form',
+    title: 'Form',
+    category: 'Form Controls',
+    description:
+      'Composable Form system with built-in validation rules, error summary banner, responsive rows, and async submit/reset actions.',
+    keywords: ['form', 'validation', 'submit', 'field', 'error', 'schema'],
+  },
 
   // Feedback & Overlays
   {
@@ -209,14 +238,6 @@ export const DOC_ITEMS: DocNavItem[] = [
     description:
       'Glassmorphic floating hint triggered on hover and keyboard focus with configurable placement and Escape dismissal.',
     keywords: ['hint', 'popover', 'hover', 'aria-describedby', 'glass'],
-  },
-  {
-    id: 'kbd',
-    title: 'Kbd',
-    category: 'Feedback & Overlays',
-    description:
-      'Monospace keyboard shortcut badge with hairline borders and inner top-edge highlights.',
-    keywords: ['keyboard', 'shortcut', 'keycap', 'hotkey', 'mono'],
   },
   {
     id: 'command-menu',
@@ -272,6 +293,7 @@ export const DOC_ITEMS: DocNavItem[] = [
 
 export const DOC_CATEGORIES: DocCategory[] = [
   'Signature Craft',
+  'Workspace Primitives',
   'Foundations',
   'Form Controls',
   'Feedback & Overlays',

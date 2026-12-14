@@ -16,7 +16,6 @@ import {
   AlertDoc,
   BadgeDoc,
   CommandMenuDoc,
-  KbdDoc,
   ModalDoc,
   ToastDoc,
   TooltipDoc,
@@ -32,6 +31,8 @@ import {
 } from './docs/FormControlsDocs'
 import { ColorsDoc, SpacingDoc, TypographyDoc } from './docs/FoundationsDocs'
 import { CalendarDoc } from './docs/CalendarDocs'
+import { FormDoc } from './docs/FormDocs'
+import { DataTableDoc, KanbanBoardDoc } from './docs/WorkspaceDocs'
 import {
   InlineEditableDoc,
   SignatureCraftDoc,
@@ -222,6 +223,10 @@ function renderActiveContent(id: DocItemId, onOpenCommandMenu: () => void) {
       return <StatusIndicatorDoc />
     case 'inline-editable':
       return <InlineEditableDoc />
+    case 'data-table':
+      return <DataTableDoc />
+    case 'kanban-board':
+      return <KanbanBoardDoc />
     case 'colors':
       return <ColorsDoc />
     case 'typography':
@@ -244,6 +249,8 @@ function renderActiveContent(id: DocItemId, onOpenCommandMenu: () => void) {
       return <SwitchDoc />
     case 'calendar':
       return <CalendarDoc />
+    case 'form':
+      return <FormDoc />
     case 'badge':
       return <BadgeDoc />
     case 'alert':
@@ -254,8 +261,6 @@ function renderActiveContent(id: DocItemId, onOpenCommandMenu: () => void) {
       return <ModalDoc />
     case 'tooltip':
       return <TooltipDoc />
-    case 'kbd':
-      return <KbdDoc />
     case 'command-menu':
       return <CommandMenuDoc />
     case 'card':

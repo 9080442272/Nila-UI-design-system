@@ -4,7 +4,6 @@ import {
   Badge,
   Button,
   CommandMenu,
-  Kbd,
   Modal,
   Switch,
   Tooltip,
@@ -14,8 +13,6 @@ import {
   type BadgeSize,
   type BadgeVariant,
   type CommandMenuSize,
-  type KbdSize,
-  type KbdVariant,
   type ModalSize,
   type ToastSize,
   type ToastVariant,
@@ -381,55 +378,6 @@ export function TooltipDoc() {
         <Button variant="outline">Hover or Focus Me</Button>
       </Tooltip>
     </ShowcaseBlock>
-  )
-}
-
-export function KbdDoc() {
-  const [variant, setVariant] = useState<KbdVariant>('default')
-  const [size, setSize] = useState<KbdSize>('md')
-
-  const code = `<Kbd variant="${variant}"${size !== 'md' ? ` size="${size}"` : ''} keys={['⌘', 'K']} />`
-
-  return (
-    <div className="space-y-8">
-      <ShowcaseBlock
-        title="Interactive Playground"
-        code={code}
-        controls={
-          <>
-            <OptionChipGroup
-              label="Variant"
-              value={variant}
-              options={['default', 'subtle', 'brand'] as const}
-              onChange={setVariant}
-            />
-            <OptionChipGroup
-              label="Size"
-              value={size}
-              options={['sm', 'md', 'lg'] as const}
-              onChange={setSize}
-            />
-          </>
-        }
-      >
-        <Kbd variant={variant} size={size} keys={['⌘', 'K']} />
-      </ShowcaseBlock>
-
-      <ShowcaseBlock
-        title="Integrated in Buttons & Inputs"
-        code={`<Button variant="primary" shortcut={['⌘', 'Enter']}>Publish</Button>
-<Button variant="outline" shortcut="G">Go to Issue</Button>`}
-      >
-        <div className="flex flex-wrap items-center gap-3">
-          <Button variant="primary" shortcut={['⌘', '↵']}>
-            Publish
-          </Button>
-          <Button variant="outline" shortcut="G">
-            Go to Issue
-          </Button>
-        </div>
-      </ShowcaseBlock>
-    </div>
   )
 }
 

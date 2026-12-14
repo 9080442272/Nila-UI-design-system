@@ -1,13 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Button,
+  ButtonGroup,
   Checkbox,
   Input,
   RadioGroup,
   Select,
+  SplitButton,
   Switch,
   Textarea,
+  useToast,
   type ButtonSize,
+  type ButtonStatus,
   type ButtonVariant,
   type CheckboxSize,
   type InputSize,
@@ -40,16 +44,41 @@ function ArrowRightGlyph() {
 export function ButtonDoc() {
   const [variant, setVariant] = useState<ButtonVariant>('primary')
   const [size, setSize] = useState<ButtonSize>('md')
-  const [isLoading, setIsLoading] = useState(false)
+  const [status, setStatus] = useState<ButtonStatus>('idle')
   const [disabled, setDisabled] = useState(false)
   const [withIcon, setWithIcon] = useState(false)
   const [withShortcut, setWithShortcut] = useState(true)
   const [fullWidth, setFullWidth] = useState(false)
 
+  const [viewMode, setViewMode] = useState('board')
+  const [asyncStatus, setAsyncStatus] = useState<ButtonStatus>('idle')
+  const asyncTimersRef = useRef<number[]>([])
+  const { toast } = useToast()
+
+  useEffect(() => {
+    const timers = asyncTimersRef.current
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id))
+    }
+  }, [])
+
+  const triggerAsyncSave = () => {
+    if (asyncStatus !== 'idle') return
+    asyncTimersRef.current.forEach((id) => window.clearTimeout(id))
+    setAsyncStatus('loading')
+    const t1 = window.setTimeout(() => {
+      setAsyncStatus('success')
+      const t2 = window.setTimeout(() => setAsyncStatus('idle'), 2000)
+      asyncTimersRef.current.push(t2)
+    }, 900)
+    asyncTimersRef.current.push(t1)
+  }
+
   const propsList = [
     variant !== 'primary' ? `variant="${variant}"` : '',
     size !== 'md' ? `size="${size}"` : '',
-    isLoading ? 'isLoading loadingText="Saving..."' : '',
+    status !== 'idle' ? `status="${status}"` : '',
+    status === 'loading' ? 'loadingText="Saving..."' : '',
     disabled ? 'disabled' : '',
     withIcon ? 'rightIcon={<ArrowRightIcon />}' : '',
     withShortcut ? "shortcut={['⌘', 'S']}" : '',
@@ -60,18 +89,52 @@ export function ButtonDoc() {
 
   const code = `<Button${propsList ? ` ${propsList}` : ''}>\n  Save Changes\n</Button>`
 
+  const advancedCode = `<Button variant="beam">Emerald Beam</Button>
+<Button variant="glass">Obsidian Glass</Button>
+
+<Button
+  variant="outline"
+  status={status} // 'idle' | 'loading' | 'success'
+  loadingText="Saving..."
+  successText="Saved"
+  onClick={handleSave}
+>
+  Save Changes
+</Button>
+
+<SplitButton
+  variant="primary"
+  onClick={() => deploy('production')}
+  options={[
+    { id: 'staging', label: 'Deploy to Staging', shortcut: ['⌘', 'D'], onSelect: () => {} },
+    { id: 'preview', label: 'Create Preview Link', shortcut: ['⌘', 'P'], onSelect: () => {} },
+  ]}
+>
+  Deploy
+</SplitButton>
+
+<ButtonGroup
+  value={viewMode}
+  onValueChange={setViewMode}
+  items={[
+    { value: 'list', label: 'List', shortcut: ['1'] },
+    { value: 'board', label: 'Board', shortcut: ['2'] },
+    { value: 'timeline', label: 'Timeline', shortcut: ['3'] },
+  ]}
+/>`
+
   return (
     <div className="space-y-8">
       <ShowcaseBlock
         title="Interactive Playground"
-        description="Toggle variants, sizes, icon slots, shortcut badges, loading, and disabled states."
+        description="Toggle variants (including beam and glass), sizes, status (idle, loading, success), icon slots, and shortcut badges."
         code={code}
         controls={
           <>
             <OptionChipGroup
               label="Variant"
               value={variant}
-              options={['primary', 'secondary', 'outline', 'ghost', 'danger'] as const}
+              options={['primary', 'secondary', 'outline', 'ghost', 'danger', 'beam', 'glass'] as const}
               onChange={setVariant}
             />
             <OptionChipGroup
@@ -80,8 +143,13 @@ export function ButtonDoc() {
               options={['sm', 'md', 'lg'] as const}
               onChange={setSize}
             />
+            <OptionChipGroup
+              label="Status"
+              value={status}
+              options={['idle', 'loading', 'success'] as const}
+              onChange={setStatus}
+            />
             <div className="space-y-2.5 pt-1">
-              <Switch size="sm" label="Loading state" checked={isLoading} onCheckedChange={setIsLoading} />
               <Switch size="sm" label="Disabled" checked={disabled} onCheckedChange={setDisabled} />
               <Switch size="sm" label="Trailing icon" checked={withIcon} onCheckedChange={setWithIcon} />
               <Switch size="sm" label="Shortcut badge" checked={withShortcut} onCheckedChange={setWithShortcut} />
@@ -94,8 +162,9 @@ export function ButtonDoc() {
           <Button
             variant={variant}
             size={size}
-            isLoading={isLoading}
+            status={status}
             loadingText="Saving..."
+            successText="Saved"
             disabled={disabled}
             fullWidth={fullWidth}
             shortcut={withShortcut ? ['⌘', 'S'] : undefined}
@@ -107,12 +176,124 @@ export function ButtonDoc() {
       </ShowcaseBlock>
 
       <ShowcaseBlock
+        title="Advanced Button Patterns"
+        description="Rotating Emerald Mint beam, translucent glass, SplitButton, segmented ButtonGroup, and Idle → Loading → Success flow."
+        code={advancedCode}
+        previewClassName="block pb-24"
+      >
+        <div className="w-full space-y-6">
+          {/* Row 1: Beam, Glass, & Async Idle -> Loading -> Success */}
+          <div className="space-y-2.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+              Beam, Glass &amp; Async Save Flow
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button variant="beam" shortcut={['⌘', 'K']}>
+                Emerald Beam
+              </Button>
+              <Button variant="glass">Obsidian Glass</Button>
+              <Button
+                variant="outline"
+                status={asyncStatus}
+                loadingText="Saving..."
+                successText="Saved"
+                onClick={triggerAsyncSave}
+              >
+                Save Changes
+              </Button>
+            </div>
+          </div>
+
+          {/* Row 2: SplitButton & ButtonGroup */}
+          <div className="grid gap-6 border-t border-border-subtle pt-5 sm:grid-cols-2">
+            <div className="space-y-2.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+                SplitButton
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <SplitButton
+                  variant="primary"
+                  onClick={() =>
+                    toast({
+                      title: 'Deploying to Production',
+                      description: 'Triggered primary SplitButton action.',
+                      variant: 'success',
+                    })
+                  }
+                  options={[
+                    {
+                      id: 'staging',
+                      label: 'Deploy to Staging',
+                      description: 'Sync preview environment',
+                      shortcut: ['⌘', 'D'],
+                      onSelect: () =>
+                        toast({ title: 'Deploying to Staging', variant: 'info' }),
+                    },
+                    {
+                      id: 'preview',
+                      label: 'Create Preview Link',
+                      description: 'Shareable ephemeral URL',
+                      shortcut: ['⌘', 'P'],
+                      onSelect: () =>
+                        toast({ title: 'Preview link copied', variant: 'neutral' }),
+                    },
+                  ]}
+                >
+                  Deploy
+                </SplitButton>
+
+                <SplitButton
+                  variant="glass"
+                  menuAlign="left"
+                  onClick={() => toast({ title: 'Exporting JSON', variant: 'neutral' })}
+                  options={[
+                    {
+                      id: 'css',
+                      label: 'Export CSS Tokens',
+                      onSelect: () => toast({ title: 'Exported CSS', variant: 'info' }),
+                    },
+                    {
+                      id: 'figma',
+                      label: 'Sync to Figma',
+                      onSelect: () => toast({ title: 'Synced to Figma', variant: 'success' }),
+                    },
+                  ]}
+                >
+                  Export
+                </SplitButton>
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+                ButtonGroup (Segmented Control)
+              </p>
+              <div>
+                <ButtonGroup
+                  ariaLabel="Workspace view mode"
+                  value={viewMode}
+                  onValueChange={setViewMode}
+                  items={[
+                    { value: 'list', label: 'List', shortcut: ['1'] },
+                    { value: 'board', label: 'Board', shortcut: ['2'] },
+                    { value: 'timeline', label: 'Timeline', shortcut: ['3'] },
+                  ]}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </ShowcaseBlock>
+
+      <ShowcaseBlock
         title="All Variants"
         code={`<Button variant="primary">Primary</Button>
 <Button variant="secondary">Secondary</Button>
 <Button variant="outline">Outline</Button>
 <Button variant="ghost">Ghost</Button>
-<Button variant="danger">Danger</Button>`}
+<Button variant="danger">Danger</Button>
+<Button variant="beam">Beam</Button>
+<Button variant="glass">Glass</Button>`}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary">Primary</Button>
@@ -120,6 +301,8 @@ export function ButtonDoc() {
           <Button variant="outline">Outline</Button>
           <Button variant="ghost">Ghost</Button>
           <Button variant="danger">Danger</Button>
+          <Button variant="beam">Beam</Button>
+          <Button variant="glass">Glass</Button>
         </div>
       </ShowcaseBlock>
     </div>

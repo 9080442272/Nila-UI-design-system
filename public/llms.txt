@@ -1,0 +1,91 @@
+# Nila UI (`@your-username/nila-ui`)
+
+> Dark-Mode First Obsidian & Emerald Mint React + TypeScript + Tailwind CSS v4 Design System and accessible UI component library.
+
+## Package Entry & CSS Imports
+
+- Main ESM/CJS entry: `@your-username/nila-ui`
+- Tokens CSS: `@your-username/nila-ui/tokens.css`
+- Built CSS: `@your-username/nila-ui/style.css`
+- W3C Design Tokens JSON: `@your-username/nila-ui/tokens.json`
+
+```tsx
+import '@your-username/nila-ui/tokens.css'
+import { Button, CommandMenu, DataTable, KanbanBoard } from '@your-username/nila-ui'
+```
+
+## Design Tokens (`src/styles/tokens.css`)
+
+- **Obsidian Surfaces (Default Dark Mode)**:
+  - `--ds-bg-canvas`: `#08090a` (Tailwind: `bg-bg-canvas`)
+  - `--ds-bg-subtle`: `#0c0d10` (`bg-bg-subtle`)
+  - `--ds-bg-surface`: `#101114` (`bg-bg-surface`)
+  - `--ds-bg-surface-elevated`: `#14161b` (`bg-bg-surface-elevated`)
+  - `--ds-bg-muted`: `#181a1f` (`bg-bg-muted`)
+- **Emerald Mint Brand Accent**:
+  - `--ds-brand`: `#34d399` (`bg-brand`)
+  - `--ds-brand-hover`: `#6ee7b7` (`bg-brand-hover`)
+  - `--ds-brand-active`: `#10b981` (`bg-brand-active`)
+  - `--ds-brand-foreground`: `#03140e` (`text-brand-foreground`, WCAG AAA)
+  - `--ds-brand-subtle`: `rgba(52, 211, 153, 0.14)` (`bg-brand-subtle`)
+  - `--ds-brand-text`: `#6ee7b7` (`text-brand-text`)
+- **Hairline Borders & Text**:
+  - `--ds-border-subtle`: `rgba(255, 255, 255, 0.08)` (`border-border-subtle`)
+  - `--ds-border-default`: `rgba(255, 255, 255, 0.12)` (`border-border-default`)
+  - `--ds-border-strong`: `rgba(255, 255, 255, 0.2)` (`border-border-strong`)
+  - `--ds-text-primary`: `#f7f8f8` (`text-text-primary`)
+  - `--ds-text-secondary`: `#9da3ae` (`text-text-secondary`)
+  - `--ds-text-muted`: `#7c828d` (`text-text-muted`)
+- **Textures, Motion & Highlights**:
+  - `.bg-noise`: `0.02` opacity SVG fractal noise texture
+  - `.conic-border-animated`: `6s` rotating emerald conic border (`@property --ds-conic-angle`)
+  - `--ease-out-expo`: `cubic-bezier(0.16, 1, 0.3, 1)` (`ease-out-expo`)
+  - `--ds-highlight-top`: `inset 0 1px 0 rgba(255, 255, 255, 0.12)` (`shadow-highlight`)
+- **Light Mode Override**: Toggle `.light` or `[data-theme="light"]` on `<html>`.
+
+---
+
+## Exported Components
+
+### Signature Craft & Workspace Primitives
+- **`SpotlightCard`**: Cursor-tracked 1px border & surface spotlight.
+  - Props: `variant?: 'default' | 'featured'`, `size?: 'sm' | 'md' | 'lg'`, `interactive?: boolean`, `spotlightColor?: string`, `borderSpotlightColor?: string`.
+- **`CommandMenu`**: `Cmd+K` / `Ctrl+K` glassmorphic modal palette with live filtering & arrow navigation.
+  - Props: `open: boolean`, `onOpenChange: (open: boolean) => void`, `items: CommandItem[]`, `size?: 'sm' | 'md' | 'lg'`, `enableShortcut?: boolean`.
+- **`StatusIndicator`**: 14px SVG workflow & priority micro-icons with glow.
+  - Props: `status?: 'backlog' | 'todo' | 'in-progress' | 'done' | 'canceled'`, `priority?: 'low' | 'medium' | 'high' | 'urgent'`, `showLabel?: boolean`, `size?: 'sm' | 'md' | 'lg'`, `glow?: boolean`, `interactive?: boolean`.
+- **`InlineEditableText`**: Click-to-edit borderless input; commits on `Enter`/blur, cancels on `Escape`.
+  - Props: `value?: string`, `defaultValue?: string`, `onSave?: (value: string) => void`, `size?: 'sm' | 'md' | 'lg' | 'h3' | 'h4'`, `disabled?: boolean`.
+- **`DataTable<T>`**: Accessible data grid with sorting, live search, multi-row checkboxes, and floating bulk-action bar.
+  - Props: `data: T[]`, `columns: DataTableColumn<T>[]`, `searchable?: boolean`, `selectable?: boolean`, `bulkActions?: DataTableBulkAction<T>[]`, `size?: 'sm' | 'md' | 'lg'`, `onRowClick?: (row: T) => void`.
+- **`KanbanBoard`**: HTML5 drag-and-drop & keyboard-accessible workflow board (`backlog`, `todo`, `in-progress`, `done`) with emerald drop-zone glow, `StatusIndicator`, and `InlineEditableText`.
+  - Props: `columns?: KanbanColumn[]`, `cards?: KanbanCard[]`, `defaultCards?: KanbanCard[]`, `onCardsChange`, `onCardMove`, `onCardUpdate`, `onCardAdd`.
+- **`Calendar` & `DatePicker`**: 7-column tabular-num grid (`single` | `range`) with presets, disabled dates, keyboard navigation, and glassmorphic popover trigger with `Kbd`.
+  - Props: `mode?: 'single' | 'range'`, `value`, `defaultValue`, `onChange`, `minDate`, `maxDate`, `disabledDates`, `showPresets`, `presets`, `shortcut`.
+
+### Form Controls
+- **`Button`**: Variants `'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'beam' | 'glass'`; `status?: 'idle' | 'loading' | 'success'`; `size?: 'sm' | 'md' | 'lg'`; `shortcut?: string | string[]`; `isLoading`; `leftIcon`; `rightIcon`; `fullWidth`.
+- **`SplitButton`**: Primary button + attached glassmorphic dropdown menu (`options: SplitButtonOption[]`, `variant`, `size`, `menuAlign`).
+- **`ButtonGroup`**: Segmented control bar (`items: ButtonGroupItem[]`, `value`, `defaultValue`, `onValueChange`, `size`).
+- **`Form`, `FormSection`, `FormRow`, `FormField`, `FormErrorSummary`, `FormActions`, `FormSubmitButton`, `FormResetButton`, `useFormContext`**: Zero-dependency validated form system.
+- **`Input`**: `label`, `helperText`, `error`, `size?: 'sm' | 'md' | 'lg'`, `leftIcon`, `rightIcon`, `shortcut`, `isLoading`.
+- **`Textarea`**: `label`, `helperText`, `error`, `size`, `resize`, `showCount`, `maxLength`.
+- **`Select`**: WAI-ARIA listbox dropdown (`options: SelectOption[]`, `value`, `onChange`, `label`, `error`, `isLoading`).
+- **`Checkbox`**: `label`, `description`, `error`, `indeterminate`, `size`.
+- **`RadioGroup` & `RadioGroupItem`**: `options`, `value`, `onValueChange`, `orientation?: 'vertical' | 'horizontal'`, `size`.
+- **`Switch`**: `role="switch"` toggle (`checked`, `onCheckedChange`, `label`, `description`, `labelPosition`, `isLoading`, `size`).
+
+### Feedback & Overlays
+- **`Kbd`**: Monospace keycap badge (`size?: 'sm' | 'md' | 'lg'`, `variant?: 'default' | 'subtle' | 'brand'`, `keys?: string[]`).
+- **`Badge`**: Variants `'neutral' | 'primary' | 'success' | 'warning' | 'error' | 'info' | 'outline'`; `dot`; `onRemove`.
+- **`Alert`**: Variants `'info' | 'success' | 'warning' | 'error' | 'neutral'`; `title`, `description`, `actions`, `dismissible`.
+- **`ToastProvider`, `Toast`, `useToast`**: Portal live toast notifications (`position`, `maxToasts`, `defaultDuration`).
+- **`Modal`, `ModalHeader`, `ModalBody`, `ModalFooter`**: Glassmorphic dialog with focus trap, `Escape` close, and scroll lock (`size?: 'sm' | 'md' | 'lg'`).
+- **`Tooltip`**: Glassmorphic hover/focus tooltip (`placement?: 'top' | 'bottom' | 'left' | 'right'`, `size`).
+
+### Layout & Navigation
+- **`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardBody`, `CardFooter`**: `variant?: 'default' | 'elevated' | 'outlined' | 'interactive'`, `size`.
+- **`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`**: `variant?: 'underline' | 'pills' | 'enclosed'`, `orientation?: 'horizontal' | 'vertical'`, roving `tabIndex`.
+- **`Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`**: `type?: 'single' | 'multiple'`, `variant?: 'default' | 'bordered' | 'separated'`.
+- **`Breadcrumbs`**: `<nav aria-label="Breadcrumb">` with `items`, `separator`, `maxItems`, `size`.
+- **`Avatar` & `AvatarGroup`**: `src`, `name`, `size`, `shape?: 'circle' | 'rounded'`, `status?: 'online' | 'offline' | 'busy' | 'away'`, `max`.

@@ -18,10 +18,14 @@
       }
     },
     "./style.css": "./dist/style.css",
-    "./tokens.css": "./dist/tokens.css"
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./tokens.json",
+    "./llms.txt": "./public/llms.txt"
   },
   "files": [
-    "dist"
+    "dist",
+    "public/llms.txt",
+    "tokens.json"
   ],
   "sideEffects": [
     "**/*.css"
@@ -31,6 +35,8 @@
     "build": "tsc -p tsconfig.lib.json --noEmit && vite build",
     "build:docs": "tsc -b && vite build --mode docs",
     "preview:docs": "vite preview --outDir dist-docs",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -45,6 +51,9 @@
   "devDependencies": {
     "@eslint/js": "^9.25.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^26.6.12",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
@@ -53,12 +62,14 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^16.0.0",
+    "jsdom": "^26.1.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.30.1",
     "vite": "^6.3.5",
-    "vite-plugin-dts": "^5.1.2"
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^3.2.7"
   }
 }
