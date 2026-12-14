@@ -81,9 +81,16 @@ export function App() {
 }
 ```
 
+## Documentation
+
+- [Component Size, Spacing & Usage Guide](./docs/COMPONENT_GUIDE.md) — Exact `sm`/`md`/`lg` dimensions, padding/gap tokens, radius alignment, purpose, where to use, and why to use each component.
+- [LLM Reference (`public/llms.txt`)](./public/llms.txt) — Compact token & component API summary for AI coding tools.
+- [W3C Design Tokens (`tokens.json`)](./tokens.json) — Machine-readable design token definitions synced with `src/styles/tokens.css`.
+
 ## Scripts
 
 - `npm run dev` — Start the interactive Nila UI showcase dev server
+- `npm run test` — Run Vitest + Testing Library component and keyboard smoke tests
 - `npm run build` — Typecheck and build ESM/CJS library bundles + `.d.ts` declarations into `dist/`
 - `npm run build:docs` — Build the static documentation showcase website into `dist-docs/`
 - `npm run lint` — Run ESLint across the codebase
