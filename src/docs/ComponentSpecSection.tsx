@@ -1,6 +1,5 @@
 import { Badge } from '@/components/ui'
 import { COMPONENT_SPECS } from './componentSpecs'
-import { SpacingBlueprint } from './SpacingBlueprint'
 import type { DocItemId } from './types'
 
 export interface ComponentSpecSectionProps {
@@ -90,8 +89,6 @@ export function ComponentSpecSection({ itemId }: ComponentSpecSectionProps) {
           </h4>
           <span className="font-mono text-[11px] text-text-muted">4px / 8px spatial grid</span>
         </div>
-
-        <SpacingBlueprint spec={spec} />
 
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
