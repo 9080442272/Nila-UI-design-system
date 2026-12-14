@@ -31,6 +31,7 @@ import {
 } from './docs/FormControlsDocs'
 import { ColorsDoc, SpacingDoc, TypographyDoc } from './docs/FoundationsDocs'
 import { CalendarDoc } from './docs/CalendarDocs'
+import { ComponentSpecSection } from './docs/ComponentSpecSection'
 import { FormDoc } from './docs/FormDocs'
 import { DataTableDoc, KanbanBoardDoc } from './docs/WorkspaceDocs'
 import {
@@ -730,6 +731,8 @@ function DocsShell() {
             </div>
 
             {renderActiveContent(activeItem.id, () => setCommandOpen(true))}
+
+            <ComponentSpecSection itemId={activeItem.id} />
           </section>
 
           {/* Prev / Next Navigation Footer */}
